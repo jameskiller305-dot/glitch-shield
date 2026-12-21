@@ -1,0 +1,14 @@
+name: GlitchMace
+main: dev.glitchmace.GlitchMacePlugin
+version: 1.1.0
+api-version: '1.21.11'
+description: Glitch Mace, Glitch Shield, Blue Screen event and dimension, Glitched Fragments and Glitch Altar.
+commands:
+  glitchmace:
+    description: Glitch Mace admin command
+    aliases: [gm]
+  bluescreen:
+    description: Enter the Blue Screen while the event is open
+permissions:
+  glitchmace.admin:
+    default: op
