@@ -1,43 +1,39 @@
-name: Build GlitchMace
+
+name: Build GlitchShield Plugin
 
 on:
   push:
-    branches: [main]
-    tags: ["v*"]
+    branches: [ "main" ]
   pull_request:
+    branches: [ "main" ]
   workflow_dispatch:
 
 permissions:
-  contents: write   # needed to attach files to a Release
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 25
+        uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "25"
+          java-version: '25'
 
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.1.0"   # first Gradle release that runs on JDK 25
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
-      - name: Build plugin jar
-        working-directory: plugin
+      - name: Build plugin
         run: gradle jar --no-daemon
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload GlitchShield JAR
+        uses: actions/upload-artifact@v4
         with:
-          name: GlitchMace-plugin
-          path: plugin/build/libs/*.jar
-
-      - name: Attach to Release (only on tags like v1.0.0)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          files: |
-            plugin/build/libs/*.jar
-            releases/*
+          name: GlitchShield-JAR
+          path: build/libs/*.jar
+          if-no-files-found: error
