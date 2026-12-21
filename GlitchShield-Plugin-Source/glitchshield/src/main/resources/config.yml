@@ -1,0 +1,46 @@
+# Glitch Shield configuration. Times are seconds unless noted.
+# "level" values are potion levels (1 = level I).
+
+item:
+  # Item model key from the resource pack (assets/glitchmace/items/glitch_shield.json)
+  model: "glitchmace:glitch_shield"
+
+passive:
+  max-energy: 100
+  energy-per-block: 8
+  particle-chance: 0.6
+  negate-chance: 0.25     # chance a hit is partly negated while holding the shield
+  negate-amount: 0.30     # fraction of damage removed when it procs
+
+error-reflection:
+  cooldown: 20
+  window: 6               # how long the barrier waits for a projectile
+  damage-multiplier: 1.5
+
+system-crash:
+  cooldown: 30
+  radius: 6.0
+  knockback: 1.5
+  slowness-seconds: 4
+  slowness-level: 2
+
+data-corruption:
+  cooldown: 35
+  range: 12.0
+  cone-degrees: 35
+  weakness-seconds: 8
+  weakness-level: 1
+  nausea-seconds: 5
+  instability-seconds: 4
+
+firewall:
+  cooldown: 120
+  duration: 8
+  radius: 3.5
+  explosion-radius: 9.0
+  launch-strength: 2.2
+  damage-per-stored: 0.5   # explosion damage = stored absorbed damage * this
+  max-damage: 20.0
+  attacker-zap-damage: 1.0 # damage dealt to anything that hits the barrier
+  attacker-energy-bonus: 2.0 # extra stored energy per hit on the barrier
+  energy-to-stored: 0.25   # banked Corruption Energy converted to stored energy on cast (0 = off)

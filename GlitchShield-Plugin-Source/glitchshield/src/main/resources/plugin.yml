@@ -1,0 +1,17 @@
+name: GlitchShield
+version: '${version}'
+main: dev.glitchmace.shield.GlitchShieldPlugin
+api-version: '26.3'
+description: Glitch Shield - Corrupted Defense
+commands:
+  glitchshield:
+    description: Glitch Shield admin command
+    usage: /glitchshield <give [player]|reload|resetcooldowns [player]>
+    aliases: [gshield]
+    permission: glitchshield.admin
+permissions:
+  glitchshield.admin:
+    default: op
+  glitchshield.use:
+    description: Allows using Glitch Shield abilities
+    default: true
